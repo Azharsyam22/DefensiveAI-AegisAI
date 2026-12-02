@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --apple-bg: #fbfbfd;
+    --apple-card: #ffffff;
+    --apple-card-inner: #f5f5f7;
+    --apple-card-border: rgba(0, 0, 0, 0.06);
+    --apple-text: #1d1d1f;
+    --apple-text-secondary: #86868b;
+    --apple-accent: #7000ff;
+    --apple-accent-hover: #5e00d9;
+    --apple-accent-light: #f5f0ff;
+    --apple-accent-border: rgba(112, 0, 255, 0.2);
+  }
+
+  html.dark {
+    --apple-bg: #0f1219;
+    --apple-card: #181d28;
+    --apple-card-inner: #212634;
+    --apple-card-border: rgba(255, 255, 255, 0.08);
+    --apple-text: #f3f4f6;
+    --apple-text-secondary: #9ca3af;
+    --apple-accent: #0a84ff;
+    --apple-accent-hover: #0071e3;
+    --apple-accent-light: rgba(10, 132, 255, 0.12);
+    --apple-accent-border: rgba(10, 132, 255, 0.25);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--apple-bg);
+    color: var(--apple-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
+    overflow-x: clip;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  code, pre, kbd, samp {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Tabular numbers for clean alignment in metrics tables & stats */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Apple-style White / Dark Card */
+.apple-card {
+  background-color: var(--apple-card);
+  border: 1px solid var(--apple-card-border);
+  border-radius: 18px;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .apple-card {
+  box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.5);
+}
+
+/* Apple Buttons */
+.apple-btn-primary {
+  background-color: var(--apple-accent);
+  color: #ffffff;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.apple-btn-primary:hover {
+  background-color: var(--apple-accent-hover);
+  box-shadow: 0 4px 14px rgba(10, 132, 255, 0.25);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

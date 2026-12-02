@@ -1,0 +1,27 @@
+# Analisis Mendalam Kasus False Positive (FP) & False Negative (FN)
+
+> **Catatan Metodologi:** Seluruh sampel di bawah ini dievaluasi secara langsung dari berkas `.backend\results\fp_fn_samples.csv` pada model produksi final (**Random Forest Host-Only Defensive AI**) bertanggal **2026-11-22** terhadap hold-out test set resmi (n=53,189). Pembagian data menggunakan **GroupShuffleSplit** per registered domain (Zero Domain Leakage). Analisis difokuskan pada karakteristik leksikal host/domain murni tanpa artefak path atau query.
+
+## 1. Analisis Kasus False Positive (FP) Model Produksi
+*Definisi:* Tautan resmi/aman (*Legitimate, Ground Truth: 0*) yang keliru diberi skor risiko tinggi oleh model host-only karena memiliki pola leksikal domain tidak lazim.
+
+| No | URL Sampel Uji | Skor Phishing | Model & Tanggal Evaluasi | Dugaan Leksikal Host | Rekomendasi Solusi Pertahanan |
+|:---|:---|:---:|:---:|:---|:---|
+| 1 | `https://www.c.line-design.fr` | **82.7%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Entropi string domain tinggi atau penggunaan TLD khusus (.work/.xyz/.club) yang menyerupai taktik penyamaran penyerang. | Daftar Whitelist Resmi terverifikasi dan pengecualian domain bertingkat institusi berumur DNS matang. |
+| 2 | `https://www.visus.uni-stuttgart.de` | **95.1%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Entropi string domain tinggi atau penggunaan TLD khusus (.work/.xyz/.club) yang menyerupai taktik penyamaran penyerang. | Daftar Whitelist Resmi terverifikasi dan pengecualian domain bertingkat institusi berumur DNS matang. |
+| 3 | `https://www.igt.uni-stuttgart.de` | **94.5%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Entropi string domain tinggi atau penggunaan TLD khusus (.work/.xyz/.club) yang menyerupai taktik penyamaran penyerang. | Daftar Whitelist Resmi terverifikasi dan pengecualian domain bertingkat institusi berumur DNS matang. |
+| 4 | `https://www.hgisg-ekompendium.ieg-mainz.de` | **99.1%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Entropi string domain tinggi atau penggunaan TLD khusus (.work/.xyz/.club) yang menyerupai taktik penyamaran penyerang. | Daftar Whitelist Resmi terverifikasi dan pengecualian domain bertingkat institusi berumur DNS matang. |
+| 5 | `https://www.app.montexaquez.com` | **84.5%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Entropi string domain tinggi atau penggunaan TLD khusus (.work/.xyz/.club) yang menyerupai taktik penyamaran penyerang. | Daftar Whitelist Resmi terverifikasi dan pengecualian domain bertingkat institusi berumur DNS matang. |
+| 6 | `https://www.hereford.anglican.org` | **84.3%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Entropi string domain tinggi atau penggunaan TLD khusus (.work/.xyz/.club) yang menyerupai taktik penyamaran penyerang. | Daftar Whitelist Resmi terverifikasi dan pengecualian domain bertingkat institusi berumur DNS matang. |
+
+## 2. Analisis Kasus False Negative (FN) Model Produksi
+*Definisi:* Tautan penipuan phishing (*Phishing, Ground Truth: 1*) yang diberi skor probabilitas di bawah ambang batas karena menyerupai domain legitimate umum.
+
+| No | URL Sampel Uji | Skor Phishing | Model & Tanggal Evaluasi | Dugaan Leksikal Host | Rekomendasi Solusi Pertahanan |
+|:---|:---|:---:|:---:|:---|:---|
+| 1 | `http://www.teramill.com` | **21.5%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Domain phishing menggunakan TLD umum (.com/.net), nama domain singkat tanpa tanda hubung berlebih, dan tanpa kata kunci sensitif pada string host. | Pertahanan berlapis (Live Web check, inspeksi sertifikat TLS real-time, dan reputasi Whois usia domain). |
+| 2 | `http://www.fairytalesinc.com` | **18.0%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Domain phishing menggunakan TLD umum (.com/.net), nama domain singkat tanpa tanda hubung berlebih, dan tanpa kata kunci sensitif pada string host. | Pertahanan berlapis (Live Web check, inspeksi sertifikat TLS real-time, dan reputasi Whois usia domain). |
+| 3 | `http://www.erlegen.de` | **20.0%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Domain phishing menggunakan TLD umum (.com/.net), nama domain singkat tanpa tanda hubung berlebih, dan tanpa kata kunci sensitif pada string host. | Pertahanan berlapis (Live Web check, inspeksi sertifikat TLS real-time, dan reputasi Whois usia domain). |
+| 4 | `http://www.bsd.fbcode.co` | **33.2%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Domain phishing menggunakan TLD umum (.com/.net), nama domain singkat tanpa tanda hubung berlebih, dan tanpa kata kunci sensitif pada string host. | Pertahanan berlapis (Live Web check, inspeksi sertifikat TLS real-time, dan reputasi Whois usia domain). |
+| 5 | `http://www.hoststudio.org` | **20.1%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Domain phishing menggunakan TLD umum (.com/.net), nama domain singkat tanpa tanda hubung berlebih, dan tanpa kata kunci sensitif pada string host. | Pertahanan berlapis (Live Web check, inspeksi sertifikat TLS real-time, dan reputasi Whois usia domain). |
+| 6 | `http://www.ideardonot.top` | **77.3%** | Random Forest (Host-Only Defensive AI) (2026-11-22) | Domain phishing menggunakan TLD umum (.com/.net), nama domain singkat tanpa tanda hubung berlebih, dan tanpa kata kunci sensitif pada string host. | Pertahanan berlapis (Live Web check, inspeksi sertifikat TLS real-time, dan reputasi Whois usia domain). |

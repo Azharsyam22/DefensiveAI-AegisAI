@@ -1,0 +1,8 @@
+Terkait final project yang sedang kalian buat di mata kuliah Keamanan Informasi. Daripada luarannya berakhir di direktori di komputer saya, lebih baik dibuat menjadi proposal atau artikel ilmiah Program Kreativitas Mahasiswa. Jadi luaran Final Project ditambahkan menjadi 3:
+Laporan
+Video demo
+Draft Proposal atau Artikel Ilmiah PKM
+Skema yang bisa diikuti untuk setiap topik contohnya:
+Defensive: PKM-RE, PKM-KC, PKM-AI
+Offensive: PKM-RE, PKM-AI
+Bimbingan penulisan proposal/artikel ilmiah PKM bisa dilakukan secara langsung di kampus, daring, atau via email. Jika perlu, nanti dijadwalkan. Terlampir panduan PKM termasuk sistematika penulisan proposal. 

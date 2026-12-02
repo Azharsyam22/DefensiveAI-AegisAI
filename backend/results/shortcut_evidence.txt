@@ -1,0 +1,50 @@
+================================================================================
+BUKTI EMPIRIS SHORTCUT LEARNING: POLA SINTAKS VS MODEL MACHINE LEARNING
+================================================================================
+
+--- 1. DATASET PHIUSIIL (UCI ID 967) ---
+Pola Regex: ^https://www\.[^/?#]+$
+Akurasi: 99.74% | Precision: 100.00% | Recall: 99.38% | F1: 99.69% | ROC-AUC: 99.69%
+Confusion Matrix: TP=98743, FP=0, TN=134849, FN=613
+
+Aturan Pohon Keputusan (Depth=3) PhiUSIIL:
+|--- slash_count <= 2.50
+|   |--- is_https <= 0.50
+|   |   |--- class: 1
+|   |--- is_https >  0.50
+|   |   |--- char_continuation_rate <= 2.50
+|   |   |   |--- class: 1
+|   |   |--- char_continuation_rate >  2.50
+|   |   |   |--- class: 0
+|--- slash_count >  2.50
+|   |--- class: 1
+
+--------------------------------------------------------------------------------
+
+--- 2. DATASET ISCX-URL2016 (UNB CIC) ---
+Pola Regex: ^https://www\.[^/?#]+$
+Akurasi: 21.88% | Precision: 21.88% | Recall: 100.00% | F1: 35.91% | ROC-AUC: 50.00%
+Confusion Matrix: TP=9897, FP=35328, TN=0, FN=0
+
+Aturan Pohon Keputusan (Depth=3) ISCX-URL2016:
+|--- subdomain_count <= 0.50
+|   |--- url_length <= 82.50
+|   |   |--- class: 1
+|   |--- url_length >  82.50
+|   |   |--- question_count <= 1.50
+|   |   |   |--- class: 0
+|   |   |--- question_count >  1.50
+|   |   |   |--- class: 1
+|--- subdomain_count >  0.50
+|   |--- hyphen_count <= 5.50
+|   |   |--- domain_length <= 11.50
+|   |   |   |--- class: 1
+|   |   |--- domain_length >  11.50
+|   |   |   |--- class: 1
+|   |--- hyphen_count >  5.50
+|   |   |--- path_length <= 58.50
+|   |   |   |--- class: 1
+|   |   |--- path_length >  58.50
+|   |   |   |--- class: 0
+
+--------------------------------------------------------------------------------

@@ -1,0 +1,6 @@
+ablation_setup,features_used,in_dataset_f1,in_dataset_roc_auc,in_dataset_recall_at_fpr01,cross_dataset_f1,cross_dataset_precision,cross_dataset_recall,cross_dataset_roc_auc,cross_dataset_recall_at_fpr01
+Full Features (34 Dimensi),34,0.9946,0.998,0.9907,0.359,0.2188,1.0,0.4924,0.0
+"Tanpa Fitur Path (path_length, slash_count, path_entropy)",31,0.9942,0.998,0.9897,0.359,0.2188,1.0,0.4698,0.0
+Tanpa Fitur Skema (is_https),33,0.9358,0.9947,0.7557,0.3589,0.2187,0.9995,0.484,0.0
+Tanpa Fitur Panjang URL (url_length),33,0.9948,0.998,0.9909,0.359,0.2188,1.0,0.4979,0.0
+Tanpa Path + Skema + Panjang URL,29,0.9248,0.9924,0.7284,0.3569,0.2176,0.9929,0.374,0.0

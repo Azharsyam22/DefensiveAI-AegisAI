@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments & Keys
+.env
+.env.local
+*.env
+backend/.env
+
+# Dependencies
+node_modules/
+dist/
+build/
+
+# Datasets & Local Stores
+backend/data/*.csv
+!backend/data/third_source_hosts.csv
+backend/data/*.zip
+backend/app/data/learning_store.json
+*.zip
+
+# Preserve evaluation results CSVs
+!backend/results/*.csv
+
+# Logs & Cache
+*.log
+.pytest_cache/
+test-results/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db

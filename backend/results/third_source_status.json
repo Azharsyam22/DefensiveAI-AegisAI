@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-11-22T00:29:25.016600",
+  "status": "success",
+  "phishing_count": 260,
+  "legitimate_count": 4051,
+  "total_unique_hosts": 4311,
+  "excluded_train_domain_count": 952,
+  "phishing_source": "https://openphish.com/feed.txt",
+  "legitimate_source": "https://tranco-list.eu/top-1m.csv.zip",
+  "error_message": null,
+  "notes": "Sumber ketiga berhasil disaring menggunakan tldextract (PSL lengkap). Sebanyak 952 host dieksklusi karena registered domain-nya telah ada di data latih.",
+  "excluded_by_source": {
+    "OpenPhish": 3,
+    "Tranco": 949
+  },
+  "file_path": "C:\\Vscode\\Defensive AI\\backend\\data\\third_source_hosts.csv"
+}

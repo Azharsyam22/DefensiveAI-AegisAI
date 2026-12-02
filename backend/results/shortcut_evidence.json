@@ -1,0 +1,52 @@
+{
+  "PhiUSIIL": {
+    "total_samples": 234205,
+    "regex_baseline": {
+      "regex_pattern": "^https://www\\.[^/?#]+$",
+      "rule_description": "Jika cocok pola '^https://www.[^/?#]+$' -> Sah (0), selainnya -> Phishing (1)",
+      "accuracy": 0.9974,
+      "precision": 1.0,
+      "recall": 0.9938,
+      "f1_score": 0.9969,
+      "roc_auc": 0.9969,
+      "confusion_matrix": {
+        "tp": 98743,
+        "fp": 0,
+        "tn": 134849,
+        "fn": 613
+      }
+    },
+    "decision_tree_depth3": {
+      "dataset": "PhiUSIIL",
+      "max_depth": 3,
+      "train_f1": 0.9961,
+      "train_roc_auc": 0.9961,
+      "rules_text": "|--- slash_count <= 2.50\n|   |--- is_https <= 0.50\n|   |   |--- class: 1\n|   |--- is_https >  0.50\n|   |   |--- char_continuation_rate <= 2.50\n|   |   |   |--- class: 1\n|   |   |--- char_continuation_rate >  2.50\n|   |   |   |--- class: 0\n|--- slash_count >  2.50\n|   |--- class: 1\n"
+    }
+  },
+  "ISCX-URL2016": {
+    "total_samples": 45225,
+    "regex_baseline": {
+      "regex_pattern": "^https://www\\.[^/?#]+$",
+      "rule_description": "Jika cocok pola '^https://www.[^/?#]+$' -> Sah (0), selainnya -> Phishing (1)",
+      "accuracy": 0.2188,
+      "precision": 0.2188,
+      "recall": 1.0,
+      "f1_score": 0.3591,
+      "roc_auc": 0.5,
+      "confusion_matrix": {
+        "tp": 9897,
+        "fp": 35328,
+        "tn": 0,
+        "fn": 0
+      }
+    },
+    "decision_tree_depth3": {
+      "dataset": "ISCX-URL2016",
+      "max_depth": 3,
+      "train_f1": 0.9673,
+      "train_roc_auc": 0.9775,
+      "rules_text": "|--- subdomain_count <= 0.50\n|   |--- url_length <= 82.50\n|   |   |--- class: 1\n|   |--- url_length >  82.50\n|   |   |--- question_count <= 1.50\n|   |   |   |--- class: 0\n|   |   |--- question_count >  1.50\n|   |   |   |--- class: 1\n|--- subdomain_count >  0.50\n|   |--- hyphen_count <= 5.50\n|   |   |--- domain_length <= 11.50\n|   |   |   |--- class: 1\n|   |   |--- domain_length >  11.50\n|   |   |   |--- class: 1\n|   |--- hyphen_count >  5.50\n|   |   |--- path_length <= 58.50\n|   |   |   |--- class: 1\n|   |   |--- path_length >  58.50\n|   |   |   |--- class: 0\n"
+    }
+  }
+}

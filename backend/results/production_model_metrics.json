@@ -1,0 +1,196 @@
+{
+  "production_model": {
+    "model_name": "Random Forest (Host-Only Defensive AI)",
+    "feature_setting": "host_only",
+    "feature_names": [
+      "host_length",
+      "is_ip",
+      "has_port",
+      "dot_count",
+      "hyphen_count",
+      "underscore_count",
+      "digit_count",
+      "digit_ratio",
+      "letter_count",
+      "letter_ratio",
+      "special_char_count",
+      "special_char_ratio",
+      "subdomain_count",
+      "domain_entropy",
+      "has_punycode",
+      "is_shortener",
+      "suspicious_tld",
+      "suspicious_keyword_count",
+      "brand_in_subdomain"
+    ],
+    "features_count": 19,
+    "classification_threshold": 0.7941,
+    "training_date": "2026-11-22T00:34:31.767047",
+    "sklearn_version": "1.9.1",
+    "total_training_hosts": 179910,
+    "total_dataset_hosts": 224180,
+    "target_fpr": 0.01,
+    "val_fpr_at_threshold": 0.01,
+    "val_recall_at_threshold": 0.5877,
+    "group_kfold_cv_auc": 0.8456,
+    "dataset_sources": "PhiUSIIL (UCI ID 967) + ISCX-URL2016 (UNB CIC)"
+  },
+  "holdout_test_set_evaluation": {
+    "dataset_name": "Official Hold-Out Test Split (test_split.csv - Level URL)",
+    "total_samples": 53189,
+    "roc_auc": 0.8307,
+    "f1_score": 0.7094,
+    "precision": 0.9801,
+    "recall": 0.5559,
+    "accuracy": 0.8207,
+    "confusion_matrix": {
+      "tp": 11644,
+      "fp": 237,
+      "tn": 32007,
+      "fn": 9301
+    }
+  },
+  "holdout_per_host_evaluation": {
+    "dataset_name": "Official Hold-Out Test Split Deduplicated Per Host",
+    "total_samples": 44271,
+    "roc_auc": 0.8381,
+    "f1_score": 0.7141,
+    "precision": 0.9765,
+    "recall": 0.5629,
+    "accuracy": 0.822,
+    "confusion_matrix": {
+      "tp": 9843,
+      "fp": 237,
+      "tn": 26548,
+      "fn": 7643
+    }
+  },
+  "third_source_evaluation": {
+    "dataset_source": "OpenPhish Community Feed + Tranco Top Sites (Host-Only)",
+    "total_hosts": 4311,
+    "phishing_hosts": 260,
+    "legitimate_hosts": 4051,
+    "subdomain_breakdown": {
+      "psl_definition": "PSL Private Domains Included (Platform hosting gratis workers.dev/firebaseapp diakui sebagai suffix publik)",
+      "legitimate_without_subdomain_count": 4051,
+      "legitimate_with_subdomain_count": 0,
+      "phishing_without_subdomain_count": 242,
+      "phishing_with_subdomain_count": 18,
+      "note": "Di bawah PSL Private, nama project gratisan diakui sebagai registered domain (bukan subdomain). Phishing bersubdomain hanya 18 host (6.92%), sehingga aturan subdomain menghasilkan F1 rendah (12.95%)."
+    },
+    "subdomain_breakdown_dual_psl": {
+      "psl_private": {
+        "psl_definition": "PSL Private Domains Included (Platform hosting gratis workers.dev/firebaseapp diakui sebagai suffix publik)",
+        "legitimate_without_subdomain_count": 4051,
+        "legitimate_with_subdomain_count": 0,
+        "phishing_without_subdomain_count": 242,
+        "phishing_with_subdomain_count": 18,
+        "note": "Di bawah PSL Private, nama project gratisan diakui sebagai registered domain (bukan subdomain). Phishing bersubdomain hanya 18 host (6.92%), sehingga aturan subdomain menghasilkan F1 rendah (12.95%)."
+      },
+      "psl_non_private": {
+        "psl_definition": "PSL Non-Private / ICANN-Only (Platform hosting gratis workers.dev/firebaseapp dianggap domain biasa)",
+        "legitimate_without_subdomain_count": 4051,
+        "legitimate_with_subdomain_count": 0,
+        "phishing_without_subdomain_count": 29,
+        "phishing_with_subdomain_count": 231,
+        "note": "Di bawah ICANN-only PSL, nama project dihitung sebagai subdomain. Phishing bersubdomain melonjak ke 231 host (88.85%), memicu ilusi akurasi shortcut subdomain F1 94.09%."
+      }
+    },
+    "single_feature_baselines_dual_psl": {
+      "subdomain_rule_psl_private": {
+        "roc_auc": 0.5346,
+        "f1_score": 0.1295,
+        "precision": 1.0,
+        "recall": 0.0692,
+        "accuracy": 0.9439,
+        "confusion_matrix": {
+          "tp": 18,
+          "fp": 0,
+          "tn": 4051,
+          "fn": 242
+        }
+      },
+      "subdomain_rule_psl_non_private": {
+        "roc_auc": 0.9442,
+        "f1_score": 0.9409,
+        "precision": 1.0,
+        "recall": 0.8885,
+        "accuracy": 0.9933,
+        "confusion_matrix": {
+          "tp": 231,
+          "fp": 0,
+          "tn": 4051,
+          "fn": 29
+        }
+      }
+    },
+    "roc_auc": 0.944,
+    "f1_score": 0.8529,
+    "precision": 0.8267,
+    "recall": 0.8808,
+    "accuracy": 0.9817,
+    "tpr": 0.8808,
+    "fpr": 0.0118,
+    "confusion_matrix": {
+      "tp": 229,
+      "fp": 48,
+      "tn": 4003,
+      "fn": 31
+    },
+    "single_feature_baselines": {
+      "host_length": {
+        "feature_name": "host_length",
+        "roc_auc": 0.9397,
+        "f1_score": 0.7752,
+        "precision": 0.8744,
+        "recall": 0.6962,
+        "accuracy": 0.9756
+      },
+      "subdomain_count": {
+        "feature_name": "subdomain_count",
+        "roc_auc": 0.9442,
+        "f1_score": 0.9409,
+        "precision": 1.0,
+        "recall": 0.8885,
+        "accuracy": 0.9933
+      },
+      "two_feature_model": {
+        "feature_names": [
+          "host_length",
+          "subdomain_count"
+        ],
+        "roc_auc": 0.9364,
+        "f1_score": 0.8805,
+        "precision": 0.8689,
+        "recall": 0.8923,
+        "accuracy": 0.9854
+      }
+    },
+    "prevalence_precision_table": [
+      {
+        "prevalence_ratio": 0.001,
+        "prevalence_pct": 0.1,
+        "tpr": 0.8808,
+        "fpr": 0.0118,
+        "precision": 0.0693,
+        "precision_pct": 6.93
+      },
+      {
+        "prevalence_ratio": 0.01,
+        "prevalence_pct": 1.0,
+        "tpr": 0.8808,
+        "fpr": 0.0118,
+        "precision": 0.4288,
+        "precision_pct": 42.88
+      },
+      {
+        "prevalence_ratio": 0.05,
+        "prevalence_pct": 5.0,
+        "tpr": 0.8808,
+        "fpr": 0.0118,
+        "precision": 0.7964,
+        "precision_pct": 79.64
+      }
+    ]
+  }
+}
